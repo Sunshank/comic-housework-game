@@ -1,0 +1,153 @@
+{
+  "id": "messy-desk",
+  "type": "organizing",
+  "title": "凌乱书桌大整理",
+  "subtitle": "打工人的桌面需要救援",
+  "slots": [
+    {
+      "id": "shelf",
+      "kind": "shelf",
+      "name": "书架",
+      "x": 60,
+      "y": 180,
+      "w": 300,
+      "h": 170,
+      "accepts": ["book"],
+      "rejectText": "书架只放书哦~",
+      "spots": [{ "dx": 150, "dy": 80 }, { "dx": 150, "dy": 123 }]
+    },
+    {
+      "id": "penholder",
+      "kind": "cup",
+      "name": "笔筒",
+      "x": 95,
+      "y": 555,
+      "w": 115,
+      "h": 135,
+      "accepts": ["pen"],
+      "rejectText": "笔筒只放笔~"
+    },
+    {
+      "id": "cablezone",
+      "kind": "zone",
+      "name": "理线区",
+      "x": 505,
+      "y": 555,
+      "w": 145,
+      "h": 135,
+      "accepts": ["cable"],
+      "requires": "wrapped",
+      "rejectText": "数据线要先理好(点一下)再放!"
+    },
+    {
+      "id": "drawer",
+      "kind": "drawer",
+      "name": "抽屉",
+      "x": 265,
+      "y": 830,
+      "w": 210,
+      "h": 110,
+      "accepts": ["earphone"],
+      "rejectText": "抽屉用来放小物件~"
+    },
+    {
+      "id": "bin",
+      "kind": "bin",
+      "name": "垃圾桶",
+      "x": 575,
+      "y": 1040,
+      "w": 120,
+      "h": 210,
+      "accepts": ["trash"],
+      "rejectText": "垃圾桶只扔垃圾!"
+    }
+  ],
+  "items": [
+    {
+      "id": "takeout",
+      "kind": "takeout",
+      "name": "外卖盒",
+      "category": "trash",
+      "trash": true,
+      "x": 210,
+      "y": 588,
+      "w": 145,
+      "h": 100
+    },
+    {
+      "id": "cola",
+      "kind": "cola",
+      "name": "可乐罐",
+      "category": "trash",
+      "trash": true,
+      "x": 390,
+      "y": 1085,
+      "w": 55,
+      "h": 95
+    },
+    {
+      "id": "paper",
+      "kind": "paper",
+      "name": "纸团",
+      "category": "trash",
+      "trash": true,
+      "x": 240,
+      "y": 1150,
+      "w": 70,
+      "h": 70
+    },
+    {
+      "id": "cable",
+      "kind": "cable",
+      "name": "数据线",
+      "category": "cable",
+      "action": "wrap",
+      "w2": 95,
+      "h2": 95,
+      "x": 365,
+      "y": 613,
+      "w": 130,
+      "h": 75
+    },
+    {
+      "id": "bookA",
+      "kind": "book",
+      "name": "食谱",
+      "category": "book",
+      "x": 70,
+      "y": 1095,
+      "w": 150,
+      "h": 42
+    },
+    {
+      "id": "bookB",
+      "kind": "book",
+      "name": "漫画书",
+      "category": "book",
+      "x": 320,
+      "y": 1195,
+      "w": 140,
+      "h": 40
+    },
+    {
+      "id": "pen",
+      "kind": "pen",
+      "name": "钢笔",
+      "category": "pen",
+      "x": 215,
+      "y": 1240,
+      "w": 100,
+      "h": 24
+    },
+    {
+      "id": "earphone",
+      "kind": "earphone",
+      "name": "耳机",
+      "category": "earphone",
+      "x": 445,
+      "y": 1105,
+      "w": 110,
+      "h": 85
+    }
+  ]
+}

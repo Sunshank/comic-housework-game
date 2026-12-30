@@ -1,0 +1,35 @@
+{
+  "tools": [
+    {
+      "id": "spray",
+      "name": "清洁剂",
+      "kind": "spray",
+      "color": "#4EC4FF",
+      "desc": "喷一喷,软化油污"
+    },
+    {
+      "id": "steelwool",
+      "name": "钢丝球",
+      "kind": "brush",
+      "brushRadius": 42,
+      "color": "#A8B4C2",
+      "desc": "硬垢克星,不粘锅禁用"
+    },
+    {
+      "id": "sponge",
+      "name": "百洁布",
+      "kind": "brush",
+      "brushRadius": 58,
+      "color": "#FFD54F",
+      "desc": "擦油污,需先喷清洁剂"
+    },
+    {
+      "id": "cloth",
+      "name": "干抹布",
+      "kind": "brush",
+      "brushRadius": 64,
+      "color": "#8FD3F4",
+      "desc": "最后擦干水痕"
+    }
+  ]
+}
