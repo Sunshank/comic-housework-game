@@ -3,6 +3,12 @@ import type { PlatformAdapter } from '../platform/PlatformAdapter';
 import { VIEW_H, VIEW_W } from './Constants';
 
 /**
+ * rAF 看门狗间隔(毫秒):超过该时间 rAF 未回调则用定时器兜底推进一帧(50ms ≈ 兜底 20fps)
+ * 正常设备每帧 ~16ms,rAF 总是先于看门狗回调并将其清除,不会额外耗电或加速
+ */
+const RAF_WATCHDOG_MS = 50;
+
+/**
  * 游戏主容器:
  * 1. 画布尺寸 / DPR / 720x1280 等比缩放(居中留边)
  * 2. rAF 主循环(帧间隔限幅,防止切后台回来 dt 过大)
@@ -42,17 +48,37 @@ export class Game {
     this.lastTime = performance.now();
   }
 
-  /** 启动主循环并进入首个场景 */
+  /**
+   * 启动主循环并进入首个场景
+   * 每帧额外挂一个看门狗定时器:部分 APP 内置浏览器(如微信)会在首帧后暂停 rAF,
+   * 导致画面静止、点击无反馈;超时未收到 rAF 回调时改用定时器推进一帧,rAF 恢复后自动接管
+   */
   run(scene: Scene): void {
     this.setScene(scene);
+    let rafId = 0;
+    let watchdogId = 0;
+    const armWatchdog = (): void => {
+      watchdogId = window.setTimeout(() => {
+        // 不按 document.hidden 跳过:内置浏览器可见时也可能误报 hidden,而后台定时器本身已被系统限流
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+        loop(performance.now());
+      }, RAF_WATCHDOG_MS);
+    };
+    const schedule = (): void => {
+      rafId = requestAnimationFrame(loop);
+      armWatchdog();
+    };
     const loop = (now: number): void => {
+      clearTimeout(watchdogId);
+      rafId = 0;
       const dt = Math.min(0.05, (now - this.lastTime) / 1000);
       this.lastTime = now;
       this.scene?.update(dt);
       this.render();
-      requestAnimationFrame(loop);
+      schedule();
     };
-    requestAnimationFrame(loop);
+    schedule();
   }
 
   setScene(scene: Scene): void {
