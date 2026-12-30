@@ -42,10 +42,10 @@ jobs:
       - name: Engine smoke test
         run: npm run test:engine
 
+      # 需先在仓库 Settings > Pages 将 Source 设为 GitHub Actions(一次性),
+      # 默认 GITHUB_TOKEN 无权首次创建 Pages 站点,因此不使用 enablement
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true # 仓库尚未开启 Pages 时自动开启
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
